@@ -26,7 +26,7 @@ html.reading .nav{background:linear-gradient(180deg,var(--navy) 74%,rgba(10,20,3
 <script src="../lib/film-run-2.js" defer></script>
 </head>
 <body data-base="media/">
-<!-- src: 'f2-woman-0.mp4' src: 'f2-woman-1.mp4' src: 'f2-woman-2.mp4' src: 'f2-woman-3.mp4' src: 'f2-head.mp4' src: 'f2-fins.mp4' src: 'f2-pass.mp4' src: 'f2-flip.mp4' src: 'f2-glide.mp4' src: 'f2-up.mp4' src: 'col-entry.mp4' src: 'col-surface.mp4' src: 'col-reef.mp4' -->
+<!-- src: 'f2-woman-0.mp4' src: 'f2-head.mp4' src: 'f2-fins.mp4' src: 'f2-pass-cut.mp4' src: 'f2-flip.mp4' src: 'f2-glide.mp4' src: 'f2-up.mp4' src: 'col-entry.mp4' src: 'col-surface.mp4' src: 'col-reef.mp4' -->
 <div class="stage">
   <canvas class="gl"></canvas>
   <div class="shade"></div>
@@ -50,7 +50,7 @@ window.addEventListener('DOMContentLoaded', () => {
     wide: (on, t, g, cam) => ({ name: 'kobieta', parts: WOMAN(), asp: 16 / 9, depth: true, poster: base + 'f2-poster.jpg', track: track('film'), on, t, g, cam }),
     head: (on, t, g, cam) => ({ parts: CLIP('f2-head.mp4', 5), asp: 16 / 9, float: .8, on, t, g, cam }),
     fins: (on, t, g, cam) => ({ parts: CLIP('f2-fins.mp4', 3.5), asp: 16 / 9, float: .8, on, t, g, cam }),
-    pass: (on, t, keep, cam) => ({ name: 'nurek', parts: CLIP('f2-pass.mp4', 9.1), asp: 9 / 16, keep: () => keep, g: () => .6, on, t, cam }),
+    pass: (on, t, keep, cam) => ({ name: 'nurek', parts: CLIP('f2-pass-cut.mp4', 3.5), asp: 9 / 16, keep: () => keep, g: () => .6, on, t, cam }),
     flip: (on, t, keep, cam) => ({ name: 'przewrót', parts: CLIP('f2-flip.mp4', 8.8), asp: 9 / 16, keep: () => keep, g: () => .8, track: track('flip'), on, t, cam }),
     glide: (on, t, keep, cam) => ({ name: 'nurek', parts: CLIP('f2-glide.mp4', 3.6), asp: 9 / 16, keep: () => keep, g: () => 1, track: track('glide'), on, t, cam }),
     up: (on, t, keep, cam) => ({ name: 'w górę', parts: CLIP('f2-up.mp4', 2.8), asp: 9 / 16, keep: () => keep, g: () => 1, track: track('up'), on, t, cam }),
@@ -66,7 +66,7 @@ window.addEventListener('DOMContentLoaded', () => {
     Shots.wide([2.6, 2.95, 4.2, 4.55], span(2.6, 4.55, 2, 8), () => .1, [[2.6, .5, .42, 1.04, -.004], [4.55, .46, .46, 1.07, .004]]),
     Shots.head([4.2, 4.55, 5.5, 5.85], span(4.2, 5.85, .1, 4.8), () => .16, [[4.2, .5, .5, 1.04, .004], [5.85, .46, .52, 1.14, -.004]]),
     Shots.fins([5.5, 5.85, 7, 7.35], span(5.5, 7.35, .1, 3.4), () => .36, [[5.5, .5, .5, 1.03, .004], [7.35, .52, .46, 1.12, -.004]]),
-    Shots.pass([7, 7.35, 8.5, 8.5 + cut], span(7, 8.5, 2.5, 5.22), .6, [[7, .5, .36, 1.02], [7.9, .5, .44, 1.03], [8.5, .42, .62, 1.32]]),
+    Shots.pass([7, 7.35, 8.5, 8.5 + cut], span(7, 8.5, 0.5, 3.22), .6, [[7, .5, .36, 1.02], [7.9, .5, .44, 1.03], [8.5, .42, .62, 1.32]]),
     Shots.glide([8.5, 8.5 + cut, 10, 10.35], span(8.5, 10.35, .8, 3.0), .85, [[8.5, .5, .46, 1.02], [10.35, .5, .47, 1.04]]),
     Shots.flip([10, 10.35, 11.8, 12.15], span(10, 12.15, 2.4, 8.6), .9, [[10, .5, .44, 1.02], [11.1, .5, .3, 1.02], [12.15, .5, .34, 1.04]]),
     Shots.surface([11.8, 12.2, 99, 100], h => (h < 12.2 ? 3 : 3 + (h - 12.2) * .8) % 17, 1, [[11.8, .5, .36, 1.14, 0], [40, .5, .3, 1.2, 0]]),

@@ -77,7 +77,7 @@ window.addEventListener('DOMContentLoaded', () => {
   beat($('.brandline'), [-2, -1, .15, .5], { name: 'tytuł', y: 0, settle: false, blur: 6 });
   const bt = $('.bar.t'), bb = $('.bar.b'), lines = [...document.querySelectorAll('.line:not(#l5)')], bl = $('.brandline');
   function place() {
-    const W = Home.W, H = Home.H, barH = Math.max(0, (H - W / 2.39) / 2);
+    const W = Home.W, H = Home.H, barH = Math.max(H * .135, (H - W / 2.39) / 2);
     place.bar = barH;
     for (const l of lines) l.style.bottom = Math.max(14, barH / 2 - 22) + 'px';
     bl.style.bottom = '0'; bl.style.height = barH + 'px';
