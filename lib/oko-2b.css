@@ -9,8 +9,8 @@
 .nav nav a:not(.btn):hover{opacity:.65}
 .nav .btn{padding:9px 19px 10px}
 
-/* 1.05 screens for the turn, then the film stands for .8 of a screen, then the last screen scrolls away */
-.open{position:relative;height:285svh;background:#0c2444}
+/* 1.05 screens for the turn, .6 for each of the three doubts, a little rest, then the last screen scrolls away */
+.open{position:relative;height:400svh;background:#0c2444}
 .stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:#0c2444}
 .cam{position:absolute;inset:0;transform-origin:46% 34%;will-change:transform}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -26,21 +26,20 @@
 .subs{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(104px,15svh,142px)}
 .sub{position:absolute;left:0;right:0;bottom:0;text-align:center;visibility:hidden;transition:visibility 0s .45s}
 .sub.on{visibility:visible;transition:none}
-.sub p{font-size:clamp(24px,1.95vw,36px);font-weight:360;letter-spacing:-.018em;line-height:1.25;opacity:0;transition:opacity .42s ease}
-.sub .say{margin-top:.28em}
-.sub.on .ask1,.sub.on.more1 .say{opacity:1;transition:opacity .8s ease}
-.ask1{color:#BFE0EC}
+.sub p{opacity:0;transform:translateY(8px);transition:opacity .38s ease,transform 0s .4s}
+/* two voices: the doubt is small, heavy and blue, the answer larger, light and white */
+.sub .ask1{font-size:clamp(20px,1.6vw,30px);font-weight:600;letter-spacing:-.008em;line-height:1.3;color:#A9D6E6}
+.sub .say{font-size:clamp(26px,2.08vw,39px);font-weight:330;letter-spacing:-.024em;line-height:1.2;margin-top:.3em}
+.sub.on .ask1,.sub.on.more1 .say{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .row{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(24px,4svh,38px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:16px;font-weight:460;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .two .row{opacity:1;visibility:visible;transition:opacity .8s .5s}
-.row .pause{justify-self:start;transition:opacity .3s}
-.row .pause:hover{opacity:.65}
 .row .more{justify-self:end}
-.parts{display:flex;gap:clamp(22px,2.4vw,44px)}
+.parts{grid-column:2;display:flex;gap:clamp(22px,2.4vw,44px)}
 .parts button{padding:6px 2px 7px;border-bottom:1px solid transparent;color:var(--soft);transition:color .5s,border-color .5s}
 .parts button:hover,.parts button.on{color:var(--ink)}
 .parts button.on{border-color:var(--water)}
-/* without movement: two still pictures */
-.still .open{height:210svh}
+
+
 
 main>section:not(.safe):not(.join){padding:clamp(64px,13svh,124px) var(--g)}
 .first{min-height:100svh;display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,7vw,130px);align-items:center;padding-top:calc(var(--bar) + 4svh)!important}
@@ -73,13 +72,28 @@ main>section:not(.safe):not(.join){padding:clamp(64px,13svh,124px) var(--g)}
 /* both captions keep one height, so the two names always stand level */
 .pair .person p{max-width:19em;margin-top:8px;min-height:2lh}
 
+/* questions: the height runs along one long soft curve, the words come a moment later and leave at once */
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa h3{font-size:inherit;letter-spacing:0;line-height:inherit}
+.qa button{display:grid;grid-template-columns:1fr 14px;gap:20px;align-items:center;width:100%;text-align:left;padding:clamp(11px,1.8svh,16px) 0;font-size:clamp(18px,1.25vw,23px);font-weight:420;letter-spacing:-.012em;line-height:1.22;transition:color .3s}
+.qa button:hover{color:var(--water)}
+.qa i{position:relative;width:14px;height:14px}
+.qa i::before,.qa i::after{content:'';position:absolute;left:0;top:6.25px;width:14px;height:1.5px;background:var(--water);transition:transform .6s cubic-bezier(.3,0,.1,1)}
+.qa i::after{transform:rotate(90deg)}
+.qa.shown i::before{transform:rotate(180deg)}
+.qa.shown i::after{transform:rotate(180deg)}
+.qa .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.3,0,.1,1)}
+.qa.shown .an{grid-template-rows:1fr}
+.qa .an>div{overflow:hidden;min-height:0}
+.qa .an p{color:var(--soft);max-width:36em;padding:1px 34px clamp(15px,2.3svh,22px) 0;opacity:0;transform:translateY(-6px);transition:opacity .2s ease,transform .6s cubic-bezier(.3,0,.1,1)}
+.qa.shown .an p{opacity:1;transform:none;transition:opacity .45s ease .16s,transform .6s cubic-bezier(.3,0,.1,1)}
 .before{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,5vw,96px);align-items:start}
 .later{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,5vw,96px);align-items:start}
 .levels{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,2.9vw,54px)}
 .levels>div{display:grid}
 .later .level{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column}
 .later .level b{margin-top:auto;padding-top:14px}
-.later h2{max-width:8em}
 
 .join{--soft:rgba(234,241,245,.8);--line:rgba(234,241,245,.32);min-height:100svh;display:flex;flex-direction:column}
 .join .box{position:relative;margin:auto 0;display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,5vw,96px);padding:calc(var(--bar) + 7svh) var(--g) clamp(40px,7svh,80px)}

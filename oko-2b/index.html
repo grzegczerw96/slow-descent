@@ -10,16 +10,16 @@
 <link rel="stylesheet" href="../lib/oko-2b.css">
 </head>
 <body data-base="media/">
-<!-- OKO 2b, "Film z napisami", next version. One fixed screen, two scenes: the man turns over in the water as you scroll; then the
-     film with the three doubts dissolves in and plays by its own clock. After that the facts. -->
+<!-- OKO 2b, "Film z napisami", next version. One fixed screen, led by scroll: the man turns over in the water, then
+     three shots for three doubts. After that the facts. -->
 <header class="nav">
   <a href="#gora" class="brand">Slow Descent</a>
-  <nav><a href="#kurs">Pierwszy kurs</a><a href="#zasady">Bezpieczeństwo</a><a href="#ludzie">Instruktorzy</a><a href="#zapis" class="btn">Zapisz się</a></nav>
+  <nav><a href="#kurs">Pierwszy kurs</a><a href="#zasady">Zajęcia</a><a href="#ludzie">Instruktorzy</a><a href="#zapis" class="btn">Zapisz się</a></nav>
 </header>
 <section class="open" id="gora">
   <div class="stage">
     <div class="cam"><video id="turn" poster="media/oko-2b-obrot.jpg" data-film="media/oko-2b-obrot.mp4" muted playsinline aria-hidden="true"></video></div>
-    <video id="film" poster="media/oko-2b-film.jpg" data-film="media/oko-2b-film.mp4" muted playsinline loop aria-hidden="true"></video>
+    <video id="film" poster="media/oko-2b-sceny.jpg" data-film="media/oko-2b-sceny.mp4" muted playsinline aria-hidden="true"></video>
     <div class="title"><h1>Slow Descent</h1><p>Szkoła freedivingu w Gdyni</p></div>
     <div class="subs">
       <div class="sub"><p class="ask1">Nie umiem wstrzymać oddechu na długo.</p><p class="say">Prawie nikt nie umie na początku. Tego się u nas uczysz.</p></div>
@@ -27,7 +27,6 @@
       <div class="sub"><p class="ask1">A jeśli będę chcieć przerwać?</p><p class="say">Unosisz dłoń i kończymy ćwiczenie. Nikt nie pyta dlaczego.</p></div>
     </div>
     <div class="row">
-      <button class="pause" type="button">Zatrzymaj film</button>
       <div class="parts"><button type="button">Oddech</button><button type="button">Głębokość</button><button type="button">Przerwa</button></div>
       <a class="more" href="#kurs">Zobacz pierwszy kurs</a>
     </div>
@@ -44,7 +43,7 @@
   </section>
   <section class="safe" id="zasady">
     <video data-src="media/oko-2b-obok.mp4" poster="media/oko-2b-obok.jpg" muted playsinline loop aria-hidden="true"></video>
-    <div class="txt"><h2 data-in>Zawsze ktoś jest przy&nbsp;Tobie</h2><p class="lead" data-in>Przez cały kurs instruktor jest w wodzie obok Ciebie. Uczysz się małymi krokami i we własnym tempie.</p>
+    <div class="txt"><h2 data-in>Jak wyglądają zajęcia?</h2><p class="lead" data-in>Przez cały kurs instruktor jest w wodzie obok Ciebie. Uczysz się małymi krokami i we własnym tempie.</p>
       <div data-put="rules" data-in></div></div>
   </section>
   <section class="people" id="ludzie">
@@ -56,7 +55,7 @@
     <div data-put="ask" data-in></div>
   </section>
   <section class="later" id="dalej">
-    <h2 data-in>Kiedy zechcesz iść głębiej</h2>
+    <h2 data-in>Co po pierwszym dniu?</h2>
     <div class="levels"><div data-put="poziom1" data-in></div><div data-put="poziom2" data-in></div></div>
   </section>
   <section class="join" id="zapis">
