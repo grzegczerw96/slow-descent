@@ -1,4 +1,4 @@
-// oko-2b's own copy of oko-core.js (that one serves oko-1, oko-2, oko-3): what the school says (written once), the one sign-up form, films that play only when seen,
+// What the school says (written once), the one sign-up form, films that play only when seen,
 // soft scrolling. Each page lays it out its own way. All names, dates, prices and contacts are placeholders of a fictional school.
 window.Oko = (() => {
   const FACTS = [
@@ -28,8 +28,8 @@ window.Oko = (() => {
     ['Przy linie', 'Na otwartej wodzie schodzimy wzdłuż liny z boją.'],
   ];
   const TEAM = [
-    ['Maja Lis', 'Prowadzi pierwsze dni na basenie. Zaczyna od rozmowy, nie od sprzętu.', document.body.dataset.base + 'oko-2b-maja.jpg'],
-    ['Tomasz Bąk', 'Prowadzi kursy na jeziorze i morzu. Schodzi obok Ciebie, przy tej samej linie.', document.body.dataset.base + 'oko-2b-tomasz.jpg'],
+    ['Maja Lis', 'Prowadzi pierwsze dni na basenie. Zaczyna od rozmowy, nie od sprzętu.', document.body.dataset.base + 'maja.jpg'],
+    ['Tomasz Bąk', 'Prowadzi kursy na jeziorze i morzu. Schodzi obok Ciebie, przy tej samej linie.', document.body.dataset.base + 'tomasz.jpg'],
   ];
   const NEXT = [
     ['Poziom 1', 'Do 20 metrów', '4 dni, basen i jezioro. Po pierwszym dniu albo od razu, jeśli dobrze czujesz się w wodzie.', '1 450 zł'],

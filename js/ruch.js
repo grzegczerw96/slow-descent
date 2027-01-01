@@ -1,4 +1,4 @@
-// OKO 2b: one fixed screen. First the man turns over in the water as the page is scrolled. Then three doubts, each with its own shot:
+// The opening: one fixed screen. First the man turns over in the water as the page is scrolled. Then three doubts, each with its own shot:
 // one movement of the wheel, one doubt with its answer. The next movement counts only when the words have come, so none can be skipped;
 // a doubt already read once holds nobody. Past the third doubt, and back up to it, the page is scrolled by hand as usual.
 (() => {
@@ -6,7 +6,7 @@
   const subs = [...document.querySelectorAll('.sub')], parts = [...document.querySelectorAll('.parts button')];
   const TURN = 1.05, STEP = .5;      // screens of scroll for the turn and for each doubt; the page's height is set in the css (.open)
   const START = .82, HOLD = 1.25;    // seconds of the turn: he comes in by himself from the first to the second and hangs there until the page is moved
-  const SHOT = [[.4, 2.9], [3.7, 6.2], [7, 9.5]];   // the clean parts of the three shots, seconds (printed by tools/oko2b_media.py scenes)
+  const SHOT = [[.4, 2.9], [3.7, 6.2], [7, 9.5]];   // the clean parts of the three shots, seconds (printed by warsztat/narzedzia/wideo.py scenes)
   const ASK = 360, ANSWER = 520, READ = 1800;   // ms: the doubt comes this long after the movement, the answer after the doubt; then both stand at least this long before the next movement counts
   const load = v => { if (!v.src) { v.preload = 'auto'; v.src = v.dataset.film; v.load(); } };
   const say = k => subs.forEach((s, i) => s.classList.toggle('on', i === k));

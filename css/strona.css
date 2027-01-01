@@ -1,4 +1,4 @@
-/* OKO 2b: the turn led by the scroll, then the film with subtitles, then the facts on navy. Pictures have clean edges: none of them fades into the page */
+/* The page: the turn led by the scroll, then the film with subtitles, then the facts on navy. Pictures have clean edges: none of them fades into the page */
 :root{--ground:#0C1E38}
 .btn:hover{background:#fff}
 .nav{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:0 var(--g);transition:background .4s}
