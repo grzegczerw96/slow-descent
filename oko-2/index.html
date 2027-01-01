@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Slow Descent, szkoła freedivingu w Gdyni</title>
+<meta name="description" content="Freediving od zera. Pierwszy kurs to jeden dzień na basenie w Gdyni.">
+<link rel="stylesheet" href="../lib/oko-base.css">
+<link rel="stylesheet" href="../lib/oko-2.css">
+</head>
+<body data-base="media/">
+<!-- OKO 2, "Film z napisami": a film on one screen that plays by itself. Its subtitles are a conversation: a beginner's doubt, the instructor's answer. One scroll leads to the first course. -->
+<header class="nav">
+  <a href="#gora" class="brand">Slow Descent</a>
+  <nav><a href="#kurs">Pierwszy kurs</a><a href="#zasady">Bezpieczeństwo</a><a href="#ludzie">Instruktorzy</a><a href="#zapis" class="btn">Zapisz się</a></nav>
+</header>
+<section class="stage" id="gora">
+  <video id="film" data-src="media/oko-2-film.mp4" poster="media/oko-2-film.jpg" muted playsinline loop aria-hidden="true"></video>
+  <div class="subs">
+    <div class="sub title on"><h1>Slow Descent</h1><p>Szkoła freedivingu w Gdyni</p></div>
+    <p class="sub ask1">Nie umiem wstrzymać oddechu na długo.</p>
+    <p class="sub say">Prawie nikt nie umie na początku. Tego się u nas uczysz.</p>
+    <p class="sub ask1">Boję się głębokości.</p>
+    <p class="sub say">Zaczynasz w wodzie, w której stoisz. Tempo ustalasz Ty.</p>
+    <p class="sub ask1">A jeśli będę chcieć przerwać?</p>
+    <p class="sub say">Unosisz dłoń i kończymy ćwiczenie. Nikt nie pyta dlaczego.</p>
+  </div>
+  <div class="row">
+    <button class="pause" type="button">Zatrzymaj film</button>
+    <div class="parts"><button type="button">Oddech</button><button type="button">Głębokość</button><button type="button">Przerwa</button></div>
+    <a class="more" href="#kurs">Zobacz pierwszy kurs</a>
+  </div>
+</section>
+<main>
+  <section class="first" id="kurs">
+    <div><h2 data-in>Pierwszy raz?<br>Zacznij od jednego dnia na&nbsp;basenie.</h2><div class="acts" data-in><a class="btn" href="#zapis">Zapisz się</a></div></div>
+    <div data-put="facts" data-in></div>
+  </section>
+  <section class="hours" id="dzien">
+    <h2 data-in>Pięć godzin, krok po kroku</h2>
+    <div data-put="day" data-in></div>
+  </section>
+  <section class="safe" id="zasady">
+    <video data-src="media/oko-2-nurek.mp4" poster="media/oko-2-nurek.jpg" muted playsinline loop aria-hidden="true"></video>
+    <div class="txt"><h2 data-in>Bezpieczeństwo bez wyjątków</h2><p class="lead" data-in>Najpoważniejsze ryzyko to utrata przytomności pod wodą. Dlatego każde zejście ma te same zasady.</p>
+      <div class="rules" data-in><div><h3>Nigdy sam</h3><p>Ktoś zawsze jest na powierzchni i patrzy tylko na Ciebie.</p></div><div><h3>Najpierw oddech</h3><p>Głębiej schodzisz dopiero po spokojnym treningu na basenie.</p></div><div><h3>Przy linie</h3><p>Na otwartej wodzie schodzimy wzdłuż liny z boją.</p></div></div></div>
+  </section>
+  <section class="people" id="ludzie">
+    <h2 data-in>Kto odpowiada na pytania</h2>
+    <div class="pair"><div data-put="maja" data-in></div><div data-put="tomasz" data-in></div></div>
+  </section>
+  <section class="before" id="pytania">
+    <h2 data-in>Zanim przyjdziesz</h2>
+    <div data-put="ask 2 6" data-in></div>
+  </section>
+  <section class="later" id="dalej">
+    <h2 data-in>Kiedy zechcesz iść głębiej</h2>
+    <div class="levels"><div data-put="poziom1" data-in></div><div data-put="poziom2" data-in></div></div>
+  </section>
+  <section class="join" id="zapis">
+    <div class="surface"><video data-src="media/oko-2-powierzchnia.mp4" poster="media/oko-2-powierzchnia.jpg" muted playsinline loop aria-hidden="true"></video></div>
+    <div class="box"><div><h2 data-in>Zapisz się</h2><p class="lead" data-in>Odpowiadamy w ciągu doby. Udział potwierdzasz dopiero po rozmowie z nami.</p><div data-put="contact" data-in></div></div><div data-put="form" data-in></div></div>
+  </section>
+  <footer><span>Slow Descent, Gdynia, Bulwar Nadmorski</span><a href="#gora">Wróć na górę</a></footer>
+</main>
+<!-- pictures put in by lib/oko-core.js, listed for the publishing script: src: 'oko-maja.jpg' src: 'oko-tomasz.jpg' -->
+<script src="../lib/lenis-1.1.13.min.js"></script>
+<script src="../lib/oko-core.js"></script>
+<script src="../lib/oko-2.js"></script>
+</body>
+</html>

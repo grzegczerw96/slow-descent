@@ -1,8 +1,9 @@
 /* OKO 3: tall windows and a walk sideways */
-:root{--ground:#10294A;--water:#A9D6E6;--line:rgba(234,241,245,.22);--soft:rgba(234,241,245,.76);--h:100svh}
+:root{--ground:#10294A;--water:#A9D6E6;--line:rgba(234,241,245,.22);--soft:rgba(234,241,245,.76);--h:100svh;--ww:54svh;--one:calc(100vw - var(--ww));--mid:var(--one)}
+/* in a wide window a text stands between two whole windows, otherwise beside one: a rest never shows a slice of a person */
+@media (min-aspect-ratio:19/10){:root{--mid:calc(100vw - 2*var(--ww))}}
 .btn:hover{background:#fff}
 .nav{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:0 var(--g)}
-.nav::before{content:'';position:absolute;inset:0 0 -56px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(12,32,60,.78),rgba(12,32,60,.5) 45%,rgba(12,32,60,0))}
 .brand{font-weight:520;font-size:17px;letter-spacing:-.01em}
 .nav nav{display:flex;align-items:center;gap:clamp(18px,2vw,36px);font-size:16px;font-weight:460}
 .nav nav a:not(.btn){padding:4px 0;border-bottom:1px solid transparent;transition:border-color .5s,opacity .3s}
@@ -12,15 +13,17 @@
 
 .view{position:sticky;top:0;height:var(--h);overflow:clip}
 .track{display:flex;width:max-content;height:100%;will-change:transform}
-.w{position:relative;flex:none;height:100%;width:54svh;overflow:hidden;background:#14365f}
+.w{position:relative;flex:none;height:100%;width:var(--ww);overflow:hidden;background:#14365f}
+.w::before{content:'';position:absolute;inset:0 0 auto;height:190px;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(#3f6f9f,#5d8ebd 34%,#a9c9e2 66%,#fff)}
 .w video{width:100%;height:100%;object-fit:cover}
 
 /* the opening: one dive, four windows */
-.four{position:relative;flex:none;display:flex;width:100vw;height:100%;--wh:min(100svh,46.6vw)}
+.four{position:relative;overflow:clip;flex:none;display:flex;width:100vw;height:100%;--wh:min(100svh,46.6vw)}
 .four .w{width:25vw;height:var(--wh);background:none}
-.four::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,var(--ground),rgba(16,41,74,.86) 16%,rgba(16,41,74,.4) 34%,rgba(16,41,74,0) 54%)}
-.four .w::after{content:'';position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(0deg,var(--ground),rgba(16,41,74,0));opacity:var(--melt,0)}
-.four .w span{position:absolute;z-index:2;left:0;right:0;text-align:center}
+.four::after{content:'';position:absolute;left:0;right:0;bottom:0;height:60%;z-index:1;mix-blend-mode:multiply;background:linear-gradient(0deg,#34639a,#3a6ca3 20%,#5487b8 44%,#9bc1df 72%,#fff)}
+.four .w::after{content:'';position:absolute;z-index:2;left:0;right:0;top:calc(var(--wh)*.6);height:calc(var(--wh)*.4 + 1px);background:linear-gradient(0deg,var(--ground) 1%,rgba(16,41,74,.8) 26%,rgba(16,41,74,.34) 58%,rgba(16,41,74,0));display:none}
+@media (max-aspect-ratio:19/10){.four .w::after{display:block}.four::after{bottom:calc(100svh - var(--wh));height:calc(var(--wh)*.55)}}
+.four .w span{position:absolute;z-index:3;left:0;right:0;text-align:center}
 .four .w{overflow:visible}
 .four .w video{height:var(--wh)}
 .four .w span{top:calc(100svh - clamp(44px,6.4svh,58px));font-size:clamp(17px,1.15vw,21px);line-height:1.2;color:var(--ink)}
@@ -29,26 +32,25 @@
 .four .name p{font-size:clamp(18px,1.25vw,23px);margin-top:8px}
 
 /* the texts between the windows */
-.p{flex:none;height:100%;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--bar) + 8px) clamp(48px,6vw,112px) clamp(20px,4svh,40px)}
+.p{flex:none;height:100%;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--bar) + 8px) clamp(36px,4vw,76px) clamp(20px,4svh,40px)}
 .p h2{margin-bottom:clamp(18px,4svh,40px)}
 .lead{font-size:clamp(18px,1.25vw,23px);line-height:1.42}
-.p1{flex-direction:row;align-items:center;gap:clamp(48px,5.4vw,104px)}
-.p1 h2{width:min(39vw,8.9em);margin:0;font-size:clamp(44px,min(4.7vw,10.6svh),90px);letter-spacing:-.038em;line-height:1.04;text-wrap:wrap}
-.p1 .side{width:clamp(400px,27vw,520px)}
-.p2>div{width:clamp(460px,31vw,590px)}
-.p3>div{width:clamp(500px,35vw,660px)}
-.p4{width:calc(clamp(560px,40vw,760px) + 2*clamp(48px,6vw,112px))}
-.p4 .rules{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3.4svh,32px) clamp(24px,2.4vw,44px);margin-top:clamp(20px,4.4svh,42px)}
-.p4 .rules>div{border-top:1px solid var(--line);padding-top:13px}
-.p5{padding-left:0}
+.p1{width:var(--one);display:grid;grid-template-columns:1fr clamp(370px,26.5vw,500px);gap:clamp(36px,4.4vw,84px);align-items:center;align-content:center}
+.p1 h2{margin:0;font-size:clamp(40px,min(4.1vw,10.4svh),80px);letter-spacing:-.038em;line-height:1.05;text-wrap:wrap}
+.p2,.p3{width:var(--mid)}
+.p2>*,.p3>*{width:100%;max-width:720px}
+.p4{width:var(--one);display:grid;grid-template-columns:5fr 6fr;gap:clamp(36px,5vw,96px);align-content:center}
+.p4 h2{margin-bottom:clamp(16px,3.2svh,28px)}
+.p4 .rules>div{padding:clamp(12px,2.2svh,20px) 0;border-top:1px solid var(--line)}
+.p4 .rules>div:last-child{border-bottom:1px solid var(--line)}
+.p5{width:61vw}
 .p5 .pair{display:flex;gap:clamp(24px,2.6vw,48px)}
-.p5 .person{width:min(23vw,42svh)}
-.p6{padding-left:0}
-.p6 .level{width:clamp(320px,22vw,400px);border-top:1px solid var(--line);padding:16px 0 clamp(18px,4svh,38px)}
-.p7{flex-direction:row;align-items:center;gap:clamp(40px,4.6vw,88px);padding-right:var(--g)}
-.p7 .head{width:clamp(280px,19vw,370px);align-self:center}
+.p5 .person{width:min(24.5vw,43svh)}
+.p6{width:39vw;padding-left:0}
+.p5,.p6{justify-content:flex-start;padding-top:calc(var(--bar) + 6.5svh)}
+.p6 .level{border-top:1px solid var(--line);padding:16px 0 clamp(18px,4svh,38px);max-width:480px}
+.p7{width:var(--one);display:grid;grid-template-columns:5fr 8fr;gap:clamp(32px,4.4vw,84px);align-items:center;align-content:center}
 .p7 .head .lead{margin-bottom:20px}
-.p7 .head h2{font-size:clamp(44px,min(4.7vw,10.6svh),90px);letter-spacing:-.038em;margin-bottom:18px;white-space:nowrap}
-.p7 .form{width:clamp(520px,33vw,620px)}
+.p7 .head h2{font-size:clamp(40px,min(4.1vw,10.4svh),80px);letter-spacing:-.038em;margin-bottom:18px;white-space:nowrap}
 .p7 .foot{margin-top:clamp(26px,7svh,64px);font-size:15px;color:var(--soft)}
 .p7 .foot a{border-bottom:1px solid var(--line);white-space:nowrap}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Slow Descent, szkoła freedivingu w Gdyni</title>
+<meta name="description" content="Freediving od zera. Pierwszy kurs to jeden dzień na basenie w Gdyni.">
+<link rel="stylesheet" href="../lib/oko-base.css">
+<link rel="stylesheet" href="../lib/oko-1.css">
+</head>
+<body data-base="media/">
+<!-- OKO 1, "Pytanie i odpowiedź": the film stands in the middle of a light page, whole figures, never stopping. On its left what a beginner asks, on its right what the school answers. -->
+<div class="film" aria-hidden="true">
+  <video data-src="media/oko-1-film.mp4" poster="media/oko-1-film.jpg" muted playsinline loop></video>
+  <video class="up" data-src="media/oko-3-wdech.mp4" poster="media/oko-3-wdech.jpg" muted playsinline loop></video>
+</div>
+<header class="nav">
+  <div><a href="#gora" class="brand">Slow Descent</a></div>
+  <nav><a href="#kurs">Pierwszy kurs</a><a href="#pytania">Pytania</a><a href="#zapis" class="btn">Zapisz się</a></nav>
+</header>
+<main>
+  <section class="open" id="gora">
+    <h1><span>Slow</span> <span>Descent</span></h1>
+    <p class="l">Szkoła freedivingu w Gdyni</p>
+    <p class="r">Uczymy nurkować na jednym oddechu. Spokojnie i od zera.</p>
+  </section>
+  <section class="qa" id="kurs">
+    <div class="q"><h2 data-in>Pierwszy raz?</h2></div>
+    <div class="a"><p class="lead" data-in>Zacznij od jednego dnia na basenie.</p><div data-put="facts" data-in></div><div class="acts" data-in><a class="btn" href="#zapis">Zapisz się</a></div></div>
+  </section>
+  <section class="qa" id="dzien">
+    <div class="q"><h2 data-in>Jak wygląda ten dzień?</h2></div>
+    <div class="a"><div data-put="day" data-in></div></div>
+  </section>
+  <section class="qa" id="pytania">
+    <div class="q"><h2 data-in>Czy dam radę?</h2></div>
+    <div class="a"><div data-put="ask" data-in></div></div>
+  </section>
+  <section class="qa" id="zasady">
+    <div class="q"><h2 data-in>Czy to bezpieczne?</h2></div>
+    <div class="a"><p class="lead" data-put="safe" data-in></p><div data-put="rules" data-in></div></div>
+  </section>
+  <section class="two" id="ludzie">
+    <div class="q"><h2 data-in>Kto mnie nauczy?</h2></div>
+    <div class="l" data-put="maja" data-in></div><div class="r" data-put="tomasz" data-in></div>
+  </section>
+  <section class="two next" id="dalej">
+    <div class="q"><h2 data-in>A co potem?</h2></div>
+    <div class="l" data-put="poziom1" data-in></div><div class="r" data-put="poziom2" data-in></div>
+  </section>
+  <section class="qa last" id="zapis">
+    <div class="q"><h2 data-in>Zapisz się</h2><div data-in><p class="lead">Odpowiadamy w ciągu doby. Udział potwierdzasz dopiero po rozmowie z nami.</p><div data-put="contact"></div></div></div>
+    <div class="a"><div data-put="form" data-in></div></div>
+  </section>
+  <footer><span>Slow Descent, Gdynia, Bulwar Nadmorski</span><span><a href="#gora">Wróć na górę</a></span></footer>
+</main>
+<!-- pictures put in by lib/oko-core.js, listed for the publishing script: src: 'oko-maja.jpg' src: 'oko-tomasz.jpg' -->
+<script src="../lib/lenis-1.1.13.min.js"></script>
+<script src="../lib/oko-core.js"></script>
+<script>
+  Oko.films(); Oko.arrive();
+  Oko.scroll(el => el.id === 'gora' ? 0 : el.getBoundingClientRect().top + scrollY);
+  // the last answer stands beside the surface: the film comes up for air
+  new IntersectionObserver(es => es.forEach(e => document.querySelector('.film').classList.toggle('air', e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: '0px 0px -45% 0px' }).observe(document.getElementById('zapis'));
+</script>
+</body>
+</html>
